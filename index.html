@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Life Coach Profesional - Alcanza tus Metas</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+    <style>
+        /* Custom styles */
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .hero-bg {
+            background-image: url('https://placehold.co/1920x1080/3a5a7e/ffffff?text=Tu+Nueva+Vida');
+            background-size: cover;
+            background-position: center;
+        }
+        .cta-button {
+            transition: all 0.3s ease;
+        }
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        /* FAQ Accordion styles */
+        .faq-question {
+            cursor: pointer;
+        }
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+
+    <!-- Header -->
+    <header class="bg-white/80 backdrop-blur-md sticky top-0 z-50 shadow-sm">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="text-2xl font-bold text-slate-900">
+                <i class="fa-solid fa-compass text-blue-600"></i>
+                DanielMCoach
+            </div>
+            <div class="hidden md:flex items-center space-x-6">
+                <a href="#proceso" class="text-slate-600 hover:text-blue-600 transition-colors">Mi Proceso</a>
+                <a href="#inversion" class="text-slate-600 hover:text-blue-600 transition-colors">Inversión</a>
+                <a href="#testimonios" class="text-slate-600 hover:text-blue-600 transition-colors">Testimonios</a>
+                <a href="#sobre-mi" class="text-slate-600 hover:text-blue-600 transition-colors">Sobre Mí</a>
+                <a href="#inversion" class="cta-button bg-blue-600 text-white font-semibold px-5 py-2 rounded-full hover:bg-blue-700">Comenzar Ahora</a>
+            </div>
+            <div class="md:hidden">
+                <button id="mobile-menu-button" class="text-slate-800 focus:outline-none">
+                    <i class="fa-solid fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </nav>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden px-6 pb-4">
+            <a href="#proceso" class="block py-2 text-slate-600 hover:text-blue-600">Mi Proceso</a>
+            <a href="#inversion" class="block py-2 text-slate-600 hover:text-blue-600">Inversión</a>
+            <a href="#testimonios" class="block py-2 text-slate-600 hover:text-blue-600">Testimonios</a>
+            <a href="#sobre-mi" class="block py-2 text-slate-600 hover:text-blue-600">Sobre Mí</a>
+            <a href="#inversion" class="block mt-2 text-center bg-blue-600 text-white font-semibold px-5 py-2 rounded-full hover:bg-blue-700">Comenzar Ahora</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero-bg text-white">
+            <div class="bg-black/50 min-h-[70vh] flex items-center">
+                <div class="container mx-auto px-6 text-center">
+                    <h1 class="text-4xl md:text-6xl font-extrabold leading-tight mb-4">Rediseña tu Vida y Alcanza tus Metas</h1>
+                    <p class="text-lg md:text-xl max-w-3xl mx-auto mb-8 font-light">Con el acompañamiento de un Life Coach profesional, encuentra la claridad, el propósito y el plan de acción para construir la vida que siempre has soñado.</p>
+                    <a href="#inversion" class="cta-button bg-blue-600 text-white font-bold px-10 py-4 rounded-full text-lg hover:bg-blue-700">Descubre Cómo</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Problem Section -->
+        <section class="py-16 sm:py-24 bg-white">
+            <div class="container mx-auto px-6 text-center">
+                <h2 class="text-3xl font-bold mb-4">¿Sientes que hay más para ti, pero no sabes por dónde empezar?</h2>
+                <p class="max-w-2xl mx-auto text-slate-600 mb-12">Si te sientes así, no estás solo/a. El coaching es el puente entre donde estás ahora y la vida plena y exitosa que deseas vivir.</p>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="bg-slate-50 p-8 rounded-xl shadow-md">
+                        <i class="fa-solid fa-arrows-spin text-4xl text-blue-600 mb-4"></i>
+                        <h3 class="text-xl font-semibold mb-2">Estancamiento</h3>
+                        <p class="text-slate-500">Sientes que tus días son repetitivos, sin motivación ni un rumbo claro que te apasione.</p>
+                    </div>
+                    <div class="bg-slate-50 p-8 rounded-xl shadow-md">
+                        <i class="fa-solid fa-map-location-dot text-4xl text-blue-600 mb-4"></i>
+                        <h3 class="text-xl font-semibold mb-2">Falta de Claridad</h3>
+                        <p class="text-slate-500">Tienes muchas ideas y sueños, pero te abruma no saber qué paso dar primero.</p>
+                    </div>
+                    <div class="bg-slate-50 p-8 rounded-xl shadow-md">
+                        <i class="fa-solid fa-comment-slash text-4xl text-blue-600 mb-4"></i>
+                        <h3 class="text-xl font-semibold mb-2">Baja Confianza</h3>
+                        <p class="text-slate-500">Las dudas, el miedo al fracaso y la autocrítica te paralizan antes de intentar algo nuevo.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Pillars Section -->
+        <section id="proceso" class="py-16 sm:py-24 bg-slate-50">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl font-bold mb-4">Mi Enfoque de Coaching: Un Proceso Probado para tu Éxito</h2>
+                    <p class="max-w-3xl mx-auto text-slate-600">Trabajaremos juntos en un proceso estructurado y personalizado para llevarte de la duda a la acción y de la acción a los resultados.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 text-center">
+                    <div class="bg-white p-6 rounded-lg shadow-lg">
+                        <i class="fa-solid fa-magnifying-glass text-3xl text-blue-500 mb-3"></i>
+                        <h4 class="font-bold text-lg mb-1">1. Descubrimiento</h4>
+                        <p class="text-sm text-slate-500">Exploramos quién eres, tus valores y qué quieres realmente.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-lg">
+                        <i class="fa-solid fa-bullseye text-3xl text-blue-500 mb-3"></i>
+                        <h4 class="font-bold text-lg mb-1">2. Estrategia</h4>
+                        <p class="text-sm text-slate-500">Creamos una visión clara y un plan de acción a tu medida.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-lg">
+                        <i class="fa-solid fa-person-running text-3xl text-blue-500 mb-3"></i>
+                        <h4 class="font-bold text-lg mb-1">3. Acción</h4>
+                        <p class="text-sm text-slate-500">Te impulso a dar los pasos necesarios para generar momentum.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-lg">
+                        <i class="fa-solid fa-handshake-angle text-3xl text-blue-500 mb-3"></i>
+                        <h4 class="font-bold text-lg mb-1">4. Responsabilidad</h4>
+                        <p class="text-sm text-slate-500">Te mantengo enfocado/a, motivado/a y responsable de tu progreso.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-lg">
+                        <i class="fa-solid fa-trophy text-3xl text-blue-500 mb-3"></i>
+                        <h4 class="font-bold text-lg mb-1">5. Celebración</h4>
+                        <p class="text-sm text-slate-500">Reconocemos y celebramos cada uno de tus logros en el camino.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Solution Section -->
+        <section class="py-16 sm:py-24 bg-white">
+            <div class="container mx-auto px-6">
+                <div class="bg-white rounded-xl p-8 md:p-12 grid md:grid-cols-2 gap-12 items-center">
+                    <div>
+                        <img src="https://i.imgur.com/fV2ZFJA.jpeg" alt="Persona alcanzando sus metas" class="rounded-lg shadow-md w-full h-auto object-cover">
+                    </div>
+                    <div>
+                        <h3 class="text-2xl font-bold mb-6">Un Plan de Acción Personalizado para Tu Éxito</h3>
+                        <ul class="space-y-4">
+                            <li class="flex items-start">
+                                <i class="fa-solid fa-circle-check text-blue-600 mt-1 mr-3"></i>
+                                <span><strong class="text-slate-900">Define tu Norte:</strong> Gana claridad absoluta sobre lo que quieres en tu carrera, relaciones y vida personal.</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa-solid fa-circle-check text-blue-600 mt-1 mr-3"></i>
+                                <span><strong class="text-slate-900">Crea un Plan Realista:</strong> Transforma tus sueños en un plan paso a paso, con metas medibles y alcanzables.</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa-solid fa-circle-check text-blue-600 mt-1 mr-3"></i>
+                                <span><strong class="text-slate-900">Desarrolla una Mentalidad Ganadora:</strong> Supera las creencias limitantes y construye una autoconfianza inquebrantable.</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa-solid fa-circle-check text-blue-600 mt-1 mr-3"></i>
+                                <span><strong class="text-slate-900">Mejora tus Relaciones:</strong> Aprende a comunicarte de manera más efectiva y a construir conexiones más significativas.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials Section -->
+        <section id="testimonios" class="py-16 sm:py-24 bg-slate-50">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl font-bold mb-4">Historias de Transformación</h2>
+                    <p class="max-w-2xl mx-auto text-slate-600">Esto es lo que mis clientes han logrado:</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Testimonio 1 -->
+                    <div class="bg-white p-8 rounded-xl shadow-md flex flex-col">
+                        <i class="fa-solid fa-quote-left text-3xl text-blue-200 mb-4"></i>
+                        <p class="text-slate-600 mb-6 flex-grow">"Estaba completamente perdida en mi carrera. Daniel me ayudó a encontrar la claridad que necesitaba para lanzar mi propio negocio. ¡Nunca me he sentido tan alineada con mi propósito!"</p>
+                        <div class="flex items-center mt-auto">
+                            <img src="https://placehold.co/100x100/b5838d/ffffff?text=A.G." alt="Cliente" class="w-12 h-12 rounded-full mr-4">
+                            <div>
+                                <p class="font-bold">Ana Gómez</p>
+                                <p class="text-sm text-slate-500">Emprendedora</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Testimonio 2 -->
+                    <div class="bg-white p-8 rounded-xl shadow-md flex flex-col">
+                        <i class="fa-solid fa-quote-left text-3xl text-blue-200 mb-4"></i>
+                        <p class="text-slate-600 mb-6 flex-grow">"Gracias al coaching, superé mis miedos y finalmente pedí el ascenso que merecía. El proceso me dio la confianza y las herramientas para negociar y tener éxito."</p>
+                        <div class="flex items-center mt-auto">
+                            <img src="https://placehold.co/100x100/e07a5f/ffffff?text=M.R." alt="Cliente" class="w-12 h-12 rounded-full mr-4">
+                            <div>
+                                <p class="font-bold">Marcos Rivas</p>
+                                <p class="text-sm text-slate-500">Gerente de Marketing</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Testimonio 3 -->
+                    <div class="bg-white p-8 rounded-xl shadow-md flex flex-col">
+                        <i class="fa-solid fa-quote-left text-3xl text-blue-200 mb-4"></i>
+                        <p class="text-slate-600 mb-6 flex-grow">"No solo mejoré mi productividad, sino también mi relación de pareja. Aprendí a establecer límites y a comunicar mis necesidades. Ha sido un cambio de 180 grados."</p>
+                        <div class="flex items-center mt-auto">
+                            <img src="https://placehold.co/100x100/81b29a/ffffff?text=L.P." alt="Cliente" class="w-12 h-12 rounded-full mr-4">
+                            <div>
+                                <p class="font-bold">Lucía Peña</p>
+                                <p class="text-sm text-slate-500">Diseñadora</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Me Section -->
+        <section id="sobre-mi" class="py-16 sm:py-24 bg-white">
+            <div class="container mx-auto px-6">
+                <div class="flex flex-col md:flex-row items-center gap-12 bg-slate-50 p-8 md:p-12 rounded-xl shadow-lg">
+                    <div class="md:w-1/3">
+                        <img src="https://i.imgur.com/l85DeT2.jpeg" alt="Daniel Medina - Coach" class="rounded-full shadow-md w-64 h-64 mx-auto object-cover">
+                    </div>
+                    <div class="md:w-2/3 text-center md:text-left">
+                        <h2 class="text-3xl font-bold mb-4">Soy Daniel Medina, tu Life Coach</h2>
+                        <p class="text-slate-600 mb-4">Mi pasión es ayudar a las personas a desbloquear su verdadero potencial. Como Life Coach certificado, he acompañado a clientes a cambiar de carrera, lanzar sus propios negocios, mejorar sus relaciones y, lo más importante, a vivir una vida más plena y con propósito.</p>
+                        <p class="text-slate-600">Creo firmemente que todos tenemos las respuestas dentro de nosotros. Mi trabajo es hacer las preguntas correctas y darte las herramientas para que construyas el futuro que deseas. Seré tu mayor aliado en este viaje de transformación.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section class="py-16 sm:py-24 bg-slate-50">
+            <div class="container mx-auto px-6 max-w-3xl">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl font-bold mb-4">Preguntas Comunes</h2>
+                </div>
+                <div id="faq-container" class="space-y-4">
+                    <div class="border border-slate-200 rounded-lg bg-white">
+                        <div class="faq-question p-5 flex justify-between items-center">
+                            <h3 class="font-semibold text-lg">¿En qué áreas me puede ayudar un Life Coach?</h3>
+                            <i class="fa-solid fa-chevron-down transition-transform"></i>
+                        </div>
+                        <div class="faq-answer px-5 pb-5 text-slate-600">
+                            <p>Un Life Coach te puede ayudar en múltiples áreas: desarrollo profesional, establecimiento y logro de metas, mejora de relaciones, gestión del tiempo, aumento de la confianza, búsqueda de propósito, manejo del estrés y equilibrio entre vida personal y laboral.</p>
+                        </div>
+                    </div>
+                    <div class="border border-slate-200 rounded-lg bg-white">
+                        <div class="faq-question p-5 flex justify-between items-center">
+                            <h3 class="font-semibold text-lg">¿Cuál es la diferencia entre coaching y terapia?</h3>
+                            <i class="fa-solid fa-chevron-down transition-transform"></i>
+                        </div>
+                        <div class="faq-answer px-5 pb-5 text-slate-600">
+                            <p>La terapia a menudo se enfoca en sanar heridas del pasado para mejorar el presente. El coaching está orientado al futuro: nos centramos en dónde estás ahora, a dónde quieres llegar y creamos un plan de acción para lograrlo.</p>
+                        </div>
+                    </div>
+                    <div class="border border-slate-200 rounded-lg bg-white">
+                        <div class="faq-question p-5 flex justify-between items-center">
+                            <h3 class="font-semibold text-lg">¿Necesito tener un gran problema para contratar un coach?</h3>
+                            <i class="fa-solid fa-chevron-down transition-transform"></i>
+                        </div>
+                        <div class="faq-answer px-5 pb-5 text-slate-600">
+                            <p>¡Para nada! El coaching es para cualquiera que quiera mejorar, crecer y alcanzar su máximo potencial. Es para personas que están bien y quieren estar excelentes. Es una inversión proactiva en tu futuro.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pricing Section -->
+        <section id="inversion" class="py-16 sm:py-24 bg-white">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl font-bold mb-4">Invierte en la Persona Más Importante: Tú</h2>
+                    <p class="max-w-3xl mx-auto text-slate-600">Elige el plan que mejor se adapte a tus necesidades y comienza a construir la vida que mereces.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 justify-center">
+                    
+                    <div class="w-full max-w-md mx-auto bg-slate-200 rounded-2xl shadow-lg overflow-hidden border border-slate-300 flex flex-col opacity-75">
+                        <div class="p-8 flex-grow">
+                            <h3 class="text-2xl font-bold text-center text-slate-900 mb-2">Kit de Autocoaching</h3>
+                            <p class="text-center text-slate-600 font-semibold mb-6">Aprende a tu Propio Ritmo</p>
+                            <ul class="space-y-4 mb-8 text-slate-700">
+                                <li class="flex items-center"><i class="fa-solid fa-film text-slate-500 w-6 text-center mr-3"></i><span>Acceso a <strong>sesiones grabadas.</strong></span></li>
+                                <li class="flex items-center"><i class="fa-solid fa-infinity text-slate-500 w-6 text-center mr-3"></i><span>Estudia <strong>cuando y donde quieras.</strong></span></li>
+                                <li class="flex items-center"><i class="fa-solid fa-book-open text-slate-500 w-6 text-center mr-3"></i><span>Acceso al <strong>Cuaderno de Actividades.</strong></span></li>
+                            </ul>
+                        </div>
+                        <div class="p-8 bg-slate-300">
+                             <div class="text-center my-4">
+                                <p class="text-2xl text-slate-500 line-through">Valor: $20 USD</p>
+                                <p class="text-5xl font-extrabold text-slate-800 mt-2">$10 <span class="text-2xl font-medium">USD</span></p>
+                                <div class="mt-4"><span class="bg-yellow-300 text-yellow-800 text-lg font-bold px-4 py-1 rounded-full">¡Ahorras 50%!</span></div>
+                            </div>
+                            <button disabled class="w-full block text-center bg-gray-500 text-white font-bold px-10 py-4 rounded-full text-lg cursor-not-allowed">¡Muy Pronto!</button>
+                        </div>
+                    </div>
+
+                    <div class="w-full max-w-md mx-auto bg-slate-50 rounded-2xl shadow-2xl overflow-hidden border-4 border-blue-600 flex flex-col">
+                        <div class="p-8 flex-grow">
+                            <h3 class="text-2xl font-bold text-center text-slate-900 mb-2">Workshop Grupal</h3>
+                            <p class="text-center text-blue-600 font-semibold mb-6">Claridad y Metas en Comunidad</p>
+                            
+                            <div class="mb-6">
+                                <label for="workshop-topic" class="block text-sm font-medium text-slate-700 mb-2 text-left">Elige un tema:</label>
+                                <select id="workshop-topic" name="workshop-topic" class="w-full bg-white border border-slate-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+                                    <option>Inteligencia Emocional</option>
+                                    <option>Liderazgo Positivo</option>
+                                    <option>Productividad y Eficiencia Laboral</option>
+                                    <option>Prevención del Estrés y el Agotamiento</option>
+                                    <option>Gratitud y Aprecio</option>
+                                    <option>Autocompasión</option>
+                                    <option>Relaciones Positivas</option>
+                                    <option>Vivir con Significado y Valor</option>
+                                    <option>Motivación y Logros</option>
+                                    <option>Comunicación Positiva</option>
+                                    <option>Felicidad Subjetiva y Bienestar</option>
+                                    <option>Establecer Límites</option>
+                                    <option>Aceptación y Compromiso</option>
+                                </select>
+                            </div>
+
+                            <ul class="space-y-4 mb-8 text-slate-700">
+                                <li class="flex items-center"><i class="fa-solid fa-calendar-days text-blue-500 w-6 text-center mr-3"></i><span><strong>Próximo Workshop; Liderazgo Positivo:</strong> Jueves 4 de Sept.</span></li>
+                                <li class="flex items-center"><i class="fa-solid fa-users text-blue-500 w-6 text-center mr-3"></i><span>Se inicia con un <strong>mínimo de 5 personas.</strong></span></li>
+                                <li class="flex items-center"><i class="fa-solid fa-hourglass-half text-blue-500 w-6 text-center mr-3"></i><span><strong>2 horas</strong> de duración (máx. 10 personas).</span></li>
+                                <li class="flex items-center"><i class="fa-solid fa-book-open text-blue-500 w-6 text-center mr-3"></i><span>Acceso al <strong>Cuaderno de Actividades.</strong></span></li>
+                            </ul>
+                        </div>
+                        <div class="p-8 bg-slate-100">
+                             <div class="text-center my-4">
+                                <p class="text-2xl text-slate-500 line-through">Valor: $40 USD</p>
+                                <p class="text-5xl font-extrabold text-blue-600 mt-2">$20 <span class="text-2xl font-medium">USD</span></p>
+                                <div class="mt-4"><span class="bg-yellow-300 text-yellow-800 text-lg font-bold px-4 py-1 rounded-full">¡Ahorras 50%!</span></div>
+                            </div>
+                            <a href="https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=VCZL7RG5G6TJN" target="_blank" rel="noopener noreferrer" class="cta-button w-full block text-center bg-blue-600 text-white font-bold px-10 py-4 rounded-full text-lg hover:bg-blue-700">Unirme al Workshop</a>
+                        </div>
+                    </div>
+                    
+                    <div class="w-full max-w-md mx-auto bg-slate-50 rounded-2xl shadow-lg overflow-hidden border border-slate-200 flex flex-col">
+                        <div class="p-8 flex-grow">
+                            <h3 class="text-2xl font-bold text-center text-slate-900 mb-2">Programa de Transformación</h3>
+                            <p class="text-center text-slate-600 font-semibold mb-6">Acompañamiento Personalizado 1 a 1</p>
+                            <ul class="space-y-4 mb-8 text-slate-700">
+                                <li class="flex items-center"><i class="fa-solid fa-video text-blue-500 w-6 text-center mr-3"></i><span><strong>8 Sesiones</strong> de Coaching 1 a 1 vía Teams.</span></li>
+                                <li class="flex items-center"><i class="fa-solid fa-clock text-blue-500 w-6 text-center mr-3"></i><span><strong>45 minutos</strong> por sesión, enfocados en ti.</span></li>
+                                <li class="flex items-center"><i class="fa-solid fa-book-open text-blue-500 w-6 text-center mr-3"></i><span>Acceso a tu <strong>Cuaderno de Coachee</strong>.</span></li>
+                            </ul>
+                        </div>
+                        <div class="p-8 bg-slate-100">
+                            <div class="text-center my-4">
+                                <p class="text-2xl text-slate-500 line-through">Valor: $450 USD</p>
+                                <p class="text-5xl font-extrabold text-blue-600 mt-2">$225 <span class="text-2xl font-medium">USD</span></p>
+                                <div class="mt-4"><span class="bg-yellow-300 text-yellow-800 text-lg font-bold px-4 py-1 rounded-full">¡Ahorras 50%!</span></div>
+                            </div>
+                            <a href="https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=UQ6H2VFXK6M2W" target="_blank" rel="noopener noreferrer" class="cta-button w-full block text-center bg-blue-600 text-white font-bold px-10 py-4 rounded-full text-lg hover:bg-blue-700">¡Quiero esta Oferta!</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-12 text-center text-slate-500">
+                    <p><i class="fa-solid fa-shield-halved mr-2"></i>Tu compra y tus datos están 100% protegidos por la plataforma segura de PayPal.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Final CTA Section -->
+        <section id="contacto" class="py-16 sm:py-24 bg-blue-700 text-white">
+            <div class="container mx-auto px-6 text-center">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">¿Listo para Escribir el Próximo Capítulo de tu Vida?</h2>
+                <p class="max-w-2xl mx-auto mb-8 text-lg text-blue-100">Si buscas la transformación más profunda con un acompañamiento totalmente personalizado, el programa 1 a 1 es tu mejor opción. Da el siguiente paso ahora.</p>
+                <a href="https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=UQ6H2VFXK6M2W" target="_blank" rel="noopener noreferrer" class="cta-button bg-white text-blue-700 font-bold px-10 py-4 rounded-full text-lg hover:bg-slate-100">Accede al Programa Personalizado</a>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-400">
+        <div class="container mx-auto px-6 py-8 text-center">
+            <div class="flex justify-center space-x-6 mb-4">
+                <a href="#" class="hover:text-white transition-colors"><i class="fa-brands fa-linkedin-in text-2xl"></i></a>
+                <a href="#" class="hover:text-white transition-colors"><i class="fa-brands fa-instagram text-2xl"></i></a>
+                <a href="#" class="hover:text-white transition-colors"><i class="fa-brands fa-facebook-f text-2xl"></i></a>
+            </div>
+            <p>&copy; 2025 Daniel Medina. Todos los derechos reservados.</p>
+            <p class="text-sm mt-2">Life Coaching para una Vida con Propósito.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // FAQ Accordion
+        const faqContainer = document.getElementById('faq-container');
+        if (faqContainer) {
+            const faqItems = faqContainer.querySelectorAll('.border');
+            faqItems.forEach(item => {
+                const question = item.querySelector('.faq-question');
+                const answer = item.querySelector('.faq-answer');
+                const icon = question.querySelector('i');
+
+                question.addEventListener('click', () => {
+                    const isOpen = answer.style.maxHeight;
+
+                    // Close all answers
+                    faqItems.forEach(otherItem => {
+                        otherItem.querySelector('.faq-answer').style.maxHeight = null;
+                        otherItem.querySelector('.faq-question i').classList.remove('rotate-180');
+                    });
+                    
+                    // If it wasn't open, open it
+                    if (!isOpen) {
+                        answer.style.maxHeight = answer.scrollHeight + "px";
+                        icon.classList.add('rotate-180');
+                    }
+                });
+            });
+        }
+    </script>
+
+</body>
+</html>
